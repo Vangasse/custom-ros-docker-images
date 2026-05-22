@@ -1,0 +1,20 @@
+# Get a clean, single-line prompt
+format = """$all$custom$character"""
+
+[custom.ros_distro]
+command = "echo $ROS_DISTRO"
+when = "test -n \"$ROS_DISTRO\""
+symbol = "🤖 "
+style = "bold magenta"
+format = "[$symbol$output]($style) "
+
+[custom.ros_domain]
+command = "echo $ROS_DOMAIN_ID"
+when = "test -n \"$ROS_DOMAIN_ID\""
+symbol = "🌐 "
+style = "bold yellow"
+format = "[$symbol$output]($style) "
+
+[container]
+disabled = false
+symbol = "📦 "

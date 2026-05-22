@@ -1,0 +1,25 @@
+services:
+  ros2_jazzy:
+    build: .
+    container_name: jazzy_dev
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=42
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+    volumes:
+      # GUI Support
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Workspace Bind Mounts
+      - ./src:/home/ros_ws/src
+      - ./build:/home/ros_ws/build
+      - ./install:/home/ros_ws/install
+      - ./log:/home/ros_ws/log
+      # Additional Configurations
+      - .bash_history:/root/.bash_history
+      # Starship Prompt Configuration
+      - ./starship.toml:/root/.config/starship.toml:ro
+    stdin_open: true
+    tty: true
+    privileged: true
